@@ -12,9 +12,9 @@
 	<artifactId>animescrud</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>animescrud</name>
-	<description>Demo project for Spring Boot</description>
+	<description>Project with Spring Boot using hexagonal architecture</description>
 	<properties>
-		<java.version>11</java.version>
+		<java.version>17</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -55,6 +55,11 @@
                 <artifactId>spring-boot-starter-test</artifactId>
                 <scope>test</scope>
             </dependency>
+			<dependency>
+				<groupId>org.springdoc</groupId>
+				<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+				<version>2.8.9</version>
+			</dependency>
         </dependencies>
 
         <build>
