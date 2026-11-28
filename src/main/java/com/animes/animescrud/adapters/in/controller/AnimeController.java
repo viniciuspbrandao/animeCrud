@@ -63,7 +63,7 @@ public class AnimeController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> removeAnime(@PathVariable(value = "id") Long id) {
         animeUseCase.deleteAnime(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }
 
