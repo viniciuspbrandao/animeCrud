@@ -41,6 +41,11 @@ public class AnimeController {
     @GetMapping(path = "/{id}")
     public ResponseEntity<AnimeResponseDTO> searchAnimeById(@PathVariable(value = "id") Long id) {
         var anime = animeUseCase.searchAnimeById(id);
+
+        if(anime == null) {
+            return ResponseEntity.noContent().build();
+        }
+        
         return ResponseEntity.status(HttpStatus.OK).body(AnimeMapper.toRepresentation(anime));
     }
 
