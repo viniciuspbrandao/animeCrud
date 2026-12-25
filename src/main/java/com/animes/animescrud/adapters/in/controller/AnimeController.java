@@ -45,6 +45,11 @@ public class AnimeController {
     @Operation(summary = "List anime by ID")
     public ResponseEntity<AnimeResponseDTO> searchAnimeById(@PathVariable(value = "id") Long id) {
         var anime = animeUseCase.searchAnimeById(id);
+
+        if(anime == null) {
+            return ResponseEntity.noContent().build();
+        }
+        
         return ResponseEntity.status(HttpStatus.OK).body(AnimeMapper.toRepresentation(anime));
     }
 
@@ -64,7 +69,7 @@ public class AnimeController {
     @Operation(summary = "Delete the anime")
     public ResponseEntity<?> removeAnime(@PathVariable(value = "id") Long id) {
         animeUseCase.deleteAnime(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }
 

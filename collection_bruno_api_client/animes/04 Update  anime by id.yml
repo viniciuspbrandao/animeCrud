@@ -1,0 +1,27 @@
+info:
+  name: 04 Update  anime by id
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8080/animes/1
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Samurai X",
+        "author": "Mestre Kame",
+        "yearPublication": 1984,
+        "episodesNumber": 535,
+        "genero": "ação",
+        "synopsis": "KAME HAME HAAAAAAA"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
