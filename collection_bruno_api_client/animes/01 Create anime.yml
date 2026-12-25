@@ -1,0 +1,28 @@
+info:
+  name: 01 Create anime
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/animes/new
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Fullmetal Alchemist",
+        "author": "Hiromu Arakawa",
+        "yearPublication": 2001,
+        "episodesNumber": 51,
+        "synopsis": "Dois irmãos buscam a Pedra Filosofal para restaurar seus corpos.",
+        "tipoGenero": "SEINEN",
+        "tstInserAtributo": "value"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
